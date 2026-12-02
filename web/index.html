@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<title>私有知识库智能问答系统</title>
+</head>
+<body>
+<!--
+DIRECTION CONTRACT · seed 464d2a7d · 第二版（2026-09-16 重做）
+上一版把 RAG 管线画成轨道交通图。这一版换掉了它，不是因为它不好，
+而是横向 SVG 表达不了支线——重试和联网靠几何位置区分，竖过来就没地方放。
+换成纵向步骤条之后，读数还能写在行内，窄屏也不用降级。
+
+THESIS 把「答案是怎么找出来的」摊在明面上：一次提问走过哪几步、每步拿到什么读数。
+步骤条不是装饰，上面每个数字都来自真实检索。拒绝「转圈图标 + 一段黑箱回答」。
+
+OWN-WORLD 玻璃拟态外壳：页面底是两团缓慢漂移的光晕加一层向下渐隐的网格，
+外面套一层 28px 圆角、模糊 26px、饱和度提到 132% 的玻璃容器。
+薄荷绿与丁香紫是唯一的一对强调色，且**从不以纯色出现**——永远是 135° 的渐变。
+深浅两套主题，表面色在两边都是「白色的不同透明度」，所以组件只写一次就自适应。
+
+STORY 访客看懂一次回答的来路：召回了几条、重排给了多少分、有没有过 0.50 那条线、
+哪些片段是合并出来的；然后自己发一问，看步骤一个接一个亮起。
+
+FIRST VIEWPORT 左侧 248px 侧栏（品牌 + 五个入口 + 数据量 + 主题开关）；
+主区顶部是一行步骤条，其下是回答正文与引用条目；输入框固定在底部。
+窄屏三档降级：图标条 76px → 顶部横条 → 全屏。
+
+FORM 步骤条 + 玻璃外壳，一个完整表面，code-led 无 comp。
+
+FINISH unreviewed and undocumented is unfinished; this build ends with the
+finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+
+—— 继承下来的四条产品级诚实性约束（换皮不能丢）——
+The One-Legend Rule    每套图例全站只定义一次，不在第二个地方另立一套
+The Honest-Readout Rule 未知 ≠ 0。没测到的分数显示「—」，不写 0
+The Independent-Severity Rule 读数按分数带染色，但**不改变步骤的状态**——
+                        分数低不等于这一步失败了，两者不能混
+The Site-Distance Rule  读数与它描述的步骤在视觉上必须相邻，不能飘到别处
+-->
+<div id="app"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
