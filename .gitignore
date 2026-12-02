@@ -1,0 +1,54 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Environment variables（密钥，绝不提交）
+.env
+
+# 运行日志（server.log / gen_eval.log / scan_all.log）
+*.log
+
+# 测试与工具缓存
+.pytest_cache/
+.ruff_cache/
+
+# 前端依赖与构建产物
+web/node_modules/
+web/dist/
+
+# impeccable 设计流程的本地中间产物
+.impeccable/
+
+# Claude Code 本机配置（每台机器不同，不共享）
+.claude/settings.local.json
+
+# 本地基线与派生索引
+.baseline/
+data/knowledge.db
+data/index_versions/
+data/active_index.json
+# 影子索引构建期间的内核锁文件（进程退出即失效，不进库）
+data/.build.lock
+data/multimodal_cache/
+data/workbench/
+
+# 上传暂存目录（接口落下文件、worker 取走后就删；残留只说明有任务没跑完）
+data/upload_staging/
+
+# WorkBuddy 本机工作区（会话记忆、临时脚本，每台机器不同，不共享）
+.workbuddy/
+
+# 评测产物（每次跑都重新生成，入库只会让 diff 噪声淹没真实改动）
+evaluation/results/
+evaluation/reports/
+
+# 本地数据库手动备份（knowledge.db.old-* / *.bak-* 这类）
+data/*.old-*
+data/*.bak-*
