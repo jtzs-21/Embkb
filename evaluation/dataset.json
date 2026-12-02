@@ -1,0 +1,1170 @@
+{
+  "schema_version": 4,
+  "dataset_version": "6.0.0",
+  "created_at": "2026-10-29T18:38:31.656230+00:00",
+  "corpus_fingerprint": "845aad7887de25b9dbf75cd873dfe93394e7c9d92dbafc38a7db5957201d5ea9",
+  "legacy_fingerprint": "",
+  "tier_policy": {
+    "simple": [
+      0.2,
+      0.3
+    ],
+    "hard": [
+      0.3,
+      0.4
+    ],
+    "out_of_scope": [
+      0.15,
+      0.2
+    ],
+    "adversarial": [
+      0.1,
+      0.15
+    ],
+    "dirty": [
+      0.1,
+      0.2
+    ]
+  },
+  "annotation_policy": {
+    "authority": "只维护 evaluation/dataset.json；根目录 eval_set_standard/sample 为母集生成视图",
+    "tiers": "五档：simple/hard 为可答题，out_of_scope 为不可答题，adversarial 考察错误前提（must_not_use 记录不能采用的错误说法），dirty 考察真实用户表述；配比区间见 tier_policy",
+    "evidence": "evidence.json 存放每条 must_retrieve_sources 的原文逐字引文（以句末标点收尾），仅用于机器校验与 quote 级证据指标；没有引文的引用只参与 doc/section 级。",
+    "variants": "dirty/adversarial 与其源题共享证据（review_note 记录源题 id），构成同证据 A/B 对照",
+    "provenance": "2026-10-30 由 118 题母集按五档规范精选 38 题 + 派生 12 变体 = 50 题",
+    "review_status": "verified=人工逐条抽查；auto_reviewed=只过机器校验（引文逐字、章节可定位、引文未截断、理想检索可达），可出正式指标但报告 review_mix 会标明；缺省即 auto_reviewed。pending/retired 不得进正式题库。",
+    "must_include_points": "评分时必须覆盖的事实要点，允许等价表达，不要求措辞一致。",
+    "reference_answer": "一条给字符串、多条给数组；回答实质等价于其中任意一条即算答对，要点覆盖仍以 must_include_points 为准。",
+    "must_retrieve_sources": "形如 doc_id#章节（后续可换成 doc_id#chunk_id 做 chunk 级标注）；同一章节只写一次，逐字引文放在 evidence.json。",
+    "forbidden_claims": "回答里出现即判错的错误说法或过时结论；不是禁用文档列表。",
+    "acceptable_behaviors": "预期行为之外的同样可接受行为，如可答的歧义题允许 clarify 或直接 answer。",
+    "difficulty": "由 tier 固定映射：simple->easy、dirty/out_of_scope->medium、hard/adversarial->hard，便于按难度分桶。"
+  },
+  "cases": [
+    {
+      "id": "q_92186c1ec3f827d4",
+      "question": "8051 当年一共定义了多少条指令？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "8051 共 111 条指令"
+      ],
+      "reference_answer": "111 条。1980 年英特尔推出 8051，八位、共 111 条指令，成为事实标准并延续了四十多年，直到今天 51 内核的衍生芯片仍在出货。",
+      "must_retrieve_sources": [
+        "01_mcu/00_MCU全景_概念架构与家族.md#0.9 五十年的技术演进"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "easy",
+      "tier": "simple",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_2a946ff4853f557e",
+      "question": "STM32 料号末位的 7 表示什么温度范围？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "末位 7 表示 -40~105℃"
+      ],
+      "reference_answer": [
+        "料号最后一位是温度范围：7 表示 -40~105℃（对照：6 是 -40~85℃）。工业场合、户外或者靠近热源的应用要选 7。",
+        "-40~+105℃；末位 6 才是 -40~85℃。"
+      ],
+      "must_retrieve_sources": [
+        "01_mcu/01_STM32深度_家族时钟与外设.md#0.3 命名规则：把料号拆开读"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "easy",
+      "tier": "simple",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_d2d4795b87e93eb6",
+      "question": "STM32F4 跑 168 兆主频时，Flash 需要插入几个等待周期？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "168 MHz 下 Flash 需插入 5 个等待周期"
+      ],
+      "reference_answer": [
+        "5 个等待周期。168 MHz 下一个时钟周期约 5.95 ns，Flash 访问约 30 ns，需要插入 5 个等待周期——意味着每条从 Flash 取的指令平均要 6 个周期才能拿到，实际性能掉到六分之一（168 MHz 只有约 28 MHz 的水平）。ST 用 ART 加速器（预取缓冲 + 1 KB 指令缓存）补救：顺序代码和小于 1 KB 的循环等效零等待，但大范围跳转和查表密集型代码仍会明显变慢。",
+        "需要 5 个等待周期，每条指令平均 6 个周期才能取到，裸性能掉到六分之一；ART 加速器能让顺序代码和小循环（<1 KB）等效零等待，但解决不了大范围跳转和常量读取。"
+      ],
+      "must_retrieve_sources": [
+        "01_mcu/01_STM32深度_家族时钟与外设.md#1.3 性价比的黄金分割点：F4"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "easy",
+      "tier": "simple",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_08062a61d386c7f4",
+      "question": "ESP32 模组型号里的后缀 N16 代表多大的 Flash？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "N16 表示 16 MB Flash"
+      ],
+      "reference_answer": [
+        "16 MB。模组型号配置码里 N 后面的数字是板载 Flash 容量（单位 MB），N16 即 16 MB Flash；R 后缀（如 R8）表示的是 PSRAM 容量。例如 ESP32-S3-WROOM-1-N16R8 = 16 MB Flash + 8 MB PSRAM。",
+        "N16 表示 16 MB Flash。"
+      ],
+      "must_retrieve_sources": [
+        "01_mcu/02_ESP32深度_无线SoC与ESP-IDF.md#0.3 型号怎么认：三套命名规则"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "easy",
+      "tier": "simple",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_c68e3eb7210025e6",
+      "question": "ESP32-C3 是几核的什么架构？主频多少？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "单核 RV32IMC、160 MHz"
+      ],
+      "reference_answer": "单核 RISC-V（RV32IMC），主频 160 MHz，400 KB 内存，带 WiFi 4 和蓝牙 5（BLE），模组约 8~12 元。它是目前出货量最大的 RISC-V 单片机之一（年出货千万颗级），但用户选它大多不关心内核架构，真正吸引人的是便宜、完整的 ESP-IDF 生态和开箱可用的 WiFi 协议栈。",
+      "must_retrieve_sources": [
+        "01_mcu/05_RISC-V_MCU新架构落地.md#4.3 乐鑫 ESP32-C3 与 C6：量产最多的 RISC-V"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "easy",
+      "tier": "simple",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_027b35d0b826c084",
+      "question": "蓝牙低功耗的 MTU 默认是多少字节？有效载荷多少？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "MTU 默认 23 字节、有效载荷 20 字节"
+      ],
+      "reference_answer": [
+        "BLE 的 MTU 默认 23 字节，有效载荷 20 字节；要传大数据必须在连接后协商更大的 MTU（最大 517 字节），否则会被拆包、吞吐很低。",
+        "默认 MTU 23 字节（载荷 20 字节），可协商到最大 517 字节；不协商直接传大数据会拆包导致吞吐大幅下降。"
+      ],
+      "must_retrieve_sources": [
+        "01_mcu/02_ESP32深度_无线SoC与ESP-IDF.md#3.6 BLE：两套协议栈怎么选"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "easy",
+      "tier": "simple",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_81956619c6b9228c",
+      "question": "RS-485 与 CAN 的特征阻抗是多少欧？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "RS-485 与 CAN 特征阻抗 120 欧"
+      ],
+      "reference_answer": [
+        "120 Ω。RS-485 和 CAN 的特征阻抗都是 120 Ω，终端电阻在总线两端各接一个 120 Ω 来匹配特征阻抗、吸收反射（中间节点不要接，会增加负载、降低信号幅度）。对照：以太网 100 Ω、USB 90 Ω——网上说 100 欧的是把以太网的数记串了。",
+        "RS-485 与 CAN 特征阻抗 120 欧；以太网才是 100 欧，USB 是 90 欧。"
+      ],
+      "must_retrieve_sources": [
+        "05_comm_protocols/通信协议全景_总线电气与帧机制.md#4.2 阻抗与反射"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "easy",
+      "tier": "simple",
+      "domain": "05_comm_protocols"
+    },
+    {
+      "id": "q_235ba1d32a4b3e75",
+      "question": "2.4 GHz 频段只有哪三个 WiFi 信道完全不重叠？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "只有 1、6、11 三个信道完全不重叠"
+      ],
+      "reference_answer": [
+        "1、6、11。2.4 GHz 频段每个信道 20 MHz 带宽、中心频率间隔 5 MHz，只有这三个信道完全不重叠；同频段其他信道之间都会部分重叠，周围二十个接入点都挤在 6 信道时重传率会非常高。（5.8 GHz 频段才有十几个不重叠信道，但穿透差。）",
+        "只有 1、6、11 三个信道完全不重叠。"
+      ],
+      "must_retrieve_sources": [
+        "04_wireless/无线通信全景_协议射频与选型.md#3.3 信道与干扰"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "easy",
+      "tier": "simple",
+      "domain": "04_wireless"
+    },
+    {
+      "id": "q_65c71ff58d626ce2",
+      "question": "ARM32 调用约定里前四个参数放在哪些寄存器？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "前四个参数放 R0~R3"
+      ],
+      "reference_answer": [
+        "按 ARM32 过程调用标准（AAPCS）：前四个参数依次放在 R0~R3，第五个起压栈传递；返回值在 R0。寄存器归属上，R0~R3 和 R12 由调用者保存，R4~R11 由被调用者保存。",
+        "前四个参数放 R0~R3，其余压栈，返回值在 R0；R0~R3、R12 是调用者保存，R4~R11 是被调用者保存。（对照 ARM64：前八个参数放 X0~X7，返回值在 X0/X1。）"
+      ],
+      "must_retrieve_sources": [
+        "10_toolchain/工具链全景_编译链接与构建系统.md#0.3 ABI：二进制接口约定"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "easy",
+      "tier": "simple",
+      "domain": "10_toolchain"
+    },
+    {
+      "id": "q_2b06e5008a1aa82c",
+      "question": "Qt 的类要能用信号槽机制，类声明里必须加什么？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "必须声明 Q_OBJECT"
+      ],
+      "reference_answer": [
+        "必须在类声明里加 Q_OBJECT 宏。Qt 的元对象编译器（MOC）会在编译前扫描带 Q_OBJECT 的类，生成包含元对象数据和信号函数实现的额外 C++ 文件（qmake/CMake 自动处理）；漏加 Q_OBJECT，信号就没有实现代码，自然收不到信号。",
+        "要加 Q_OBJECT 宏。信号槽建立在 Qt 元对象系统上，信号的实现由 MOC 根据 Q_OBJECT 生成，所以忘了加宏的类收不到信号——这也是 Qt 项目必须经过 MOC 处理的原因。"
+      ],
+      "must_retrieve_sources": [
+        "11_qt_hmi/GUI与Qt全景_框架事件与渲染.md#3.1 元对象系统"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "easy",
+      "tier": "simple",
+      "domain": "11_qt_hmi"
+    },
+    {
+      "id": "q_545475f7e2636f19",
+      "question": "功能安全 ASIL D 对诊断覆盖率的要求是多少？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "ASIL D 要求诊断覆盖率 99% 以上"
+      ],
+      "reference_answer": [
+        "99% 以上。诊断覆盖率指'能检测到的故障占所有可能故障的比例'，不同 ASIL 等级要求不同，ASIL D 最严。硬件侧配套的自检手段包括电源电压监控、时钟监控、开机内存自检、ADC 自检和看门狗。",
+        "ASIL D 要求硬件诊断覆盖率 99% 以上。"
+      ],
+      "must_retrieve_sources": [
+        "16_automotive/汽车电子全景_总线诊断与功能安全.md#3.5 硬件诊断"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "easy",
+      "tier": "simple",
+      "domain": "16_automotive"
+    },
+    {
+      "id": "q_34b093afa588aec4",
+      "question": "典型 OTA 分区布局里，引导程序本身占多大？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "引导程序占 32~128 KB"
+      ],
+      "reference_answer": [
+        "引导程序本身占 32~128 KB。典型布局是：引导程序（32~128 KB）+ 应用 A（几百 KB）+ 应用 B（同大小）+ 参数区（几 KB，存升级标志和版本号）+ 可选资源区；应用分区要留 20% 余量，每个分区按 Flash 擦除单位对齐，引导程序放最前面（复位向量在最低地址）。",
+        "32~128 KB。"
+      ],
+      "must_retrieve_sources": [
+        "18_bootloader_ota/Bootloader与OTA全景_启动分区与可靠升级.md#1.2 分区的设计"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "easy",
+      "tier": "simple",
+      "domain": "18_bootloader_ota"
+    },
+    {
+      "id": "q_663b78d79490450d",
+      "question": "什么需求该选 Cortex-M4，什么需求该上 Cortex-M7？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "需要浮点运算时选 Cortex-M4",
+        "要跑界面或复杂协议栈选 M7"
+      ],
+      "reference_answer": [
+        "要浮点运算（滤波器、坐标变换、三角函数）选 Cortex-M4：它在 M3 基础上加了 DSP 指令（双 16 位 SIMD 乘加、饱和运算、单周期乘加）和单精度 FPU，典型芯片 STM32F3/F4、Kinetis K、nRF52，适用电机磁场定向控制、音频处理、传感器融合。要跑图形界面或复杂协议栈选 Cortex-M7：六级双发射流水线、分支预测、指令/数据 Cache、双精度浮点、紧耦合内存（TCM），典型芯片 STM32F7/H7、i.MX RT，适用图形界面、机器学习推理、RTOS+协议栈+界面的复杂系统。",
+        "选型口诀是'从约束反推'：需要浮点/DSP 运算（电机 FOC、音频、传感器融合）选 M4；需要跑界面、机器学习推理或复杂系统选 M7——它是 M85 之前性能最高的 M 内核，带 Cache、双精度 FPU 和 TCM。"
+      ],
+      "must_retrieve_sources": [
+        "01_mcu/00_MCU全景_概念架构与家族.md#2.6 怎么在这张地图上定位"
+      ],
+      "forbidden_claims": [],
+      "category": "conditional",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_b057a0cff410b583",
+      "question": "STM32 的 GPIO 配成什么模式会导致 ADC 读数偏低？ADC 通道必须配什么？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "ADC 通道必须配模拟（ANALOG）模式"
+      ],
+      "reference_answer": [
+        "ADC 通道对应的引脚必须配成模拟（ANALOG）模式并关闭上下拉。如果配成输入浮空，虽然上下拉关闭，但施密特触发器还连着引脚，其输入阻抗不是无穷大，会形成微弱分压和漏电流，结果 AD 读数比实际低几十毫伏且随温度漂移。模拟模式的本质是断开施密特触发器和上下拉，把引脚直接接到 ADC 采样网络。",
+        "配成非模拟模式（如输入浮空）会读数偏低：施密特触发器仍挂在引脚上，漏电流和分压使 AD 读数比实际低几十毫伏且随温度漂移。正确做法是按 ST 应用笔记把 ADC 通道引脚配为 ANALOG 模式并关闭上下拉。"
+      ],
+      "must_retrieve_sources": [
+        "01_mcu/01_STM32深度_家族时钟与外设.md#3.1 GPIO：八种模式与它们的电气含义"
+      ],
+      "forbidden_claims": [],
+      "category": "conditional",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_e0cfd10e74386915",
+      "question": "什么场合下测铂电阻必须用四线制接法？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "精度要求高时必须四线制"
+      ],
+      "reference_answer": [
+        "精度要求高的场合必须四线制。铂电阻接线有两线、三线、四线三种：两线制的引线电阻直接算进误差；三线制能补偿引线电阻；四线制用两根线供电、两根线测电压，完全消除引线电阻的影响——工业、医疗、计量这类追求高精度（Pt100 可达 0.01℃）的应用必须用四线。",
+        "判据是'精度要求高时'：四线用两根供电、两根测电压，完全消除引线电阻；两线引线电阻直接进误差，三线只能补偿。"
+      ],
+      "must_retrieve_sources": [
+        "06_sensors/传感器与信号调理_常见类型与工程实践.md#1.1 温度"
+      ],
+      "forbidden_claims": [],
+      "category": "conditional",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "06_sensors"
+    },
+    {
+      "id": "q_bbb7a5d4ef4bdef6",
+      "question": "用空循环写延时有什么风险？该怎么正确实现延时？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "空循环延时可能被编译器优化删除",
+        "须用 volatile 或硬件定时器"
+      ],
+      "reference_answer": [
+        "风险是空循环延时可能被编译器优化完全删除（循环没有副作用，优化器可以直接去掉），而且优化会改变时序——同一个延时在 -O0 和 -O2 下行为完全不同。正确实现：用 volatile 变量写延时循环（阻止优化），或者用硬件定时器；硬件定时器才是可靠方案。",
+        "空循环延时可能被优化删掉（无副作用代码会被死代码消除），导致延时消失或变短；要延时必须用 volatile 变量或者硬件定时器。"
+      ],
+      "must_retrieve_sources": [
+        "10_toolchain/工具链全景_编译链接与构建系统.md#1.2 编译与优化"
+      ],
+      "forbidden_claims": [],
+      "category": "conditional",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "10_toolchain"
+    },
+    {
+      "id": "q_bd181ced8eeb06a6",
+      "question": "没有实时时钟的设备做 TLS 会遇到什么问题？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "无 RTC 无法判断证书是否过期"
+      ],
+      "reference_answer": [
+        "核心问题是时间：证书验证需要当前时间，没有 RTC（也没有可靠授时来源）的设备无法判断服务器证书是否过期。还有两个连带难点：资源上完整 TLS 握手要几 KB 内存和几百毫秒，低端设备要裁剪密码套件或用会话恢复；证书上验证服务器要存根证书链（占空间）且要有证书更新机制。",
+        "没有 RTC 时设备无法判断证书是否过期；同时完整握手要几 KB 内存、几百毫秒，根证书链要占设备存储并需要更新机制——时间、资源、证书是嵌入式做 TLS 的三个难点。"
+      ],
+      "must_retrieve_sources": [
+        "14_embedded_security/嵌入式安全全景_威胁模型与防护体系.md#4.1 传输层安全"
+      ],
+      "forbidden_claims": [],
+      "category": "conditional",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "14_embedded_security"
+    },
+    {
+      "id": "q_ea79a69cee77c3f4",
+      "question": "MQTT 的遗嘱消息在什么条件下被代理触发？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "1.5 倍保活时间内没收到报文即触发遗嘱"
+      ],
+      "reference_answer": [
+        "两个触发条件：一是客户端异常断开（网络断、掉电、崩溃）时，代理立即代它发布遗嘱；二是代理在 1.5 倍保活时间内没收到该客户端的任何报文，判其离线并发布遗嘱。注意正常断开（客户端主动发 DISCONNECT 报文）不会触发遗嘱，这正是区分'主动下线'和'异常掉线'的机制。",
+        "遗嘱在'异常断开'时由代理代发：包括网络中断、设备掉电、程序崩溃，以及代理超过 1.5 倍保活时间没收到任何报文的情况；设备主动发断开报文下线则不触发。"
+      ],
+      "must_retrieve_sources": [
+        "07_iot/IoT通信全景_协议选型与MQTT机制.md#2.3 心跳与保活"
+      ],
+      "forbidden_claims": [],
+      "category": "conditional",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "07_iot"
+    },
+    {
+      "id": "q_719988204a267613",
+      "question": "中断上下文里该用什么锁？为什么？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "中断上下文只能用自旋锁",
+        "可睡眠代码用互斥量"
+      ],
+      "reference_answer": [
+        "中断上下文只能用自旋锁：中断里不能睡眠（不能等信号量、不能分配可能阻塞的内存），而互斥量会睡眠，违反的后果是内核崩溃或死锁且现场很难查。反过来，可能睡眠的代码（比如拷贝到用户空间）才用互斥量；单个变量的原子读写改用原子操作。自旋锁忙等不睡眠、适合极短临界区；互斥量适合可能阻塞的临界区。",
+        "中断上下文用自旋锁（不能睡眠所以不能互斥量）；可睡眠的进程上下文用互斥量，单变量用原子操作——这是 Linux 内核锁的选择原则。"
+      ],
+      "must_retrieve_sources": [
+        "08_embedded_linux/Linux系统全景_内核驱动与构建.md#3.6 并发与锁"
+      ],
+      "forbidden_claims": [],
+      "category": "conditional",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "08_embedded_linux"
+    },
+    {
+      "id": "q_0a474b0e715d9eb7",
+      "question": "ESP32 上哪几个 GPIO 因为接了内部 SPI Flash 绝对不能用作普通 IO？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "GPIO6~GPIO11 接内部 Flash 不能用"
+      ],
+      "reference_answer": [
+        "GPIO6 到 GPIO11——这六个脚接内部 SPI Flash，绝对不能用作普通 IO。其他'不能随便用'的引脚还有：GPIO34~39 只能输入（没有输出驱动、没有内部上下拉）；strapping 脚有上电极性要求：GPIO0 上电必须为高（否则进下载模式）、GPIO12 上电必须为低（决定 Flash 电压）、GPIO15 上电必须为高（影响启动日志）、GPIO2 上电不能拉低；GPIO1/GPIO3 是串口 0 收发（烧录和日志用）；WROVER 模组的 GPIO16/17 被 PSRAM 占用。",
+        "GPIO6~GPIO11 接内部 SPI Flash，绝对不能用。"
+      ],
+      "must_retrieve_sources": [
+        "01_mcu/02_ESP32深度_无线SoC与ESP-IDF.md#0.3 型号怎么认：三套命名规则"
+      ],
+      "forbidden_claims": [],
+      "category": "set",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_cb89bbcf8fe058d3",
+      "question": "MQTT 的 QoS 2 用哪四次握手保证恰好一次？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "四次握手：发布/收到/释放/完成"
+      ],
+      "reference_answer": [
+        "四次握手依次是：发布者发 PUBLISH（发布）→ 代理回 PUBREC（收到）→ 发布者发 PUBREL（释放）→ 代理回 PUBCOMP（完成），靠这四个报文保证'恰好一次'。代价是开销大（四个报文）且代理要保存报文标识和阶段状态，所以一般只用于计费、扣款这类不能丢也不能重的场合；大部分物联网场景用 QoS1 加应用层幂等就够。",
+        "PUBLISH → PUBREC → PUBREL → PUBCOMP 四个报文构成 QoS2 的四次握手，保证恰好一次投递；因为四个报文加代理侧状态开销最大，实际多用于金融计费场景。"
+      ],
+      "must_retrieve_sources": [
+        "07_iot/IoT通信全景_协议选型与MQTT机制.md#3.4 服务质量二"
+      ],
+      "forbidden_claims": [],
+      "category": "set",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "07_iot"
+    },
+    {
+      "id": "q_d1e6153f7289be83",
+      "question": "AES 的密钥长度有哪几种？嵌入式里通常用什么工作模式？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "密钥长度 128/192/256 位",
+        "几乎都用 GCM"
+      ],
+      "reference_answer": [
+        "AES 的密钥长度有 128、192、256 位三种；嵌入式里几乎都用 AES 的伽罗瓦计数器模式（GCM），因为它硬件实现简单、速度快，还自带完整性校验（加密和完整性一把抓）。",
+        "三种密钥长度：128/192/256 位；工作模式嵌入式几乎都用 GCM——硬件实现简单、速度快、自带完整性。"
+      ],
+      "must_retrieve_sources": [
+        "14_embedded_security/嵌入式安全全景_威胁模型与防护体系.md#1.1 对称加密"
+      ],
+      "forbidden_claims": [],
+      "category": "set",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "14_embedded_security"
+    },
+    {
+      "id": "q_b8d5b691ffcff562",
+      "question": "USB 的全速、高速、超高速各是多少速率？USB 2.0 能给设备供多大电流？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "全速 12M、高速 480M、超高速 5G 以上",
+        "USB 2.0 给 500 mA"
+      ],
+      "reference_answer": [
+        "USB 全速 12 Mbps、高速 480 Mbps、超高速 5 Gbps 以上；供电上 USB 2.0 一个端口只能给 500 mA，设备需要更大电流必须外部供电。",
+        "全速 12M、高速 480M、超高速 5G 以上；USB 2.0 供电上限 500 mA。"
+      ],
+      "must_retrieve_sources": [
+        "05_comm_protocols/通信协议全景_总线电气与帧机制.md#3.1 USB"
+      ],
+      "forbidden_claims": [],
+      "category": "set",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "05_comm_protocols"
+    },
+    {
+      "id": "q_f8bf9176f386782d",
+      "question": "打上 PREEMPT_RT 实时补丁前后，Linux 的最坏延迟差多少？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "最坏延迟从几十毫秒级降到几十微秒"
+      ],
+      "reference_answer": [
+        "从几十毫秒级降到几十微秒（具体数值取决于硬件）。标准内核为吞吐量优化：临界区关抢占、中断不线程化、内存分配可能触发回收、页错误可能触发磁盘读写，最坏延迟几十毫秒。PREEMPT_RT 补丁做五件事：临界区改可抢占（睡眠锁替代自旋锁）、中断处理线程化、优先级继承、高精度定时器、减少关中断时间。",
+        "打补丁前最坏延迟可能到几十毫秒，打上 PREEMPT_RT 后能降到几十微秒（取决于硬件）。"
+      ],
+      "must_retrieve_sources": [
+        "08_embedded_linux/Linux系统全景_内核驱动与构建.md#7.2 实时补丁做了什么"
+      ],
+      "forbidden_claims": [],
+      "category": "comparison",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "08_embedded_linux"
+    },
+    {
+      "id": "q_92ef7c95dcc7648a",
+      "question": "串口 115200、蓝牙、LoRa 三种方式传 1 兆固件各要多久？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "串口 115200 传 1MB 约一分半"
+      ],
+      "reference_answer": [
+        "串口 115200 传 1 MB 固件约要一分半；蓝牙速率几十 KB 每秒，传 1 MB 大约几十秒；LoRa 只有几 KB 每分钟，传 1 MB 要好几个小时（按几 KB/分钟算约三到五小时以上）。所以固件更新基本不走 LoRa，产线和现场维护常用串口，无线里蓝牙勉强可用。",
+        "串口 115200：约 1.5 分钟；蓝牙：几十 KB/s，约几十秒；LoRa：几 KB/分钟，要好几个小时。结论是 LoRa 不适合传 1 MB 级固件。"
+      ],
+      "must_retrieve_sources": [
+        "18_bootloader_ota/Bootloader与OTA全景_启动分区与可靠升级.md#3.1 传输方式"
+      ],
+      "forbidden_claims": [],
+      "category": "comparison",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "18_bootloader_ota"
+    },
+    {
+      "id": "q_7acd071183d3e2e9",
+      "question": "一万台设备批量 OTA 升级，失败的 700 台分别是什么原因？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "400 台下载超时",
+        "400/200/80/20 的分布"
+      ],
+      "reference_answer": [
+        "按失败日志分类是四类（400/200/80/20）：400 台下载超时（网络差，改断点续传加重试后成功率升到 99%）；200 台校验失败（设备 Flash 有坏块，改'写入前检测坏块、跳过坏块、记录映射'）；80 台健康检查失败（新固件与某个硬件版本不兼容，同一产品有三个硬件版本，改'升级包按硬件版本分发'）；20 台回滚放弃（设备运行五年 Flash 写入能力下降，人工检查后需要更换硬件）。教训：升级失败不是单一原因，是一组原因的混合，要先分类再分别优化。",
+        "四类原因及分布 400/200/80/20：400 下载超时（网络差）、200 校验失败（老化设备 Flash 坏块）、80 健康检查失败（新固件与某硬件版本不兼容）、20 回滚放弃（Flash 写入能力下降需换件）；分别用断点续传、坏块跳过映射、按硬件版本分发升级包、人工更换硬件解决。"
+      ],
+      "must_retrieve_sources": [
+        "18_bootloader_ota/Bootloader与OTA全景_启动分区与可靠升级.md#7.6 一次真实的升级失败复盘"
+      ],
+      "forbidden_claims": [],
+      "category": "aggregation",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "18_bootloader_ota"
+    },
+    {
+      "id": "q_39e21ccdf9a27c8e",
+      "question": "一个车身控制器从需求到量产要多久？各阶段怎么分？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "总周期 18~24 个月",
+        "前期 6~9 / 中期 6~9 / 后期 3~6 个月"
+      ],
+      "reference_answer": [
+        "通常 18~24 个月，分三段：前期 6~9 个月做需求分析、架构设计、硬件设计；中间 6~9 个月做软件开发、单元测试、集成测试；后期 3~6 个月做台架测试、整车测试、认证和量产准备。比消费电子慢得多，因为需求要反复确认、测试要充分、认证要时间；工程师可能只有一半时间在写代码，另一半在写文档、做评审、做测试。",
+        "18~24 个月：需求/架构/硬件 6~9 个月，软件/单元与集成测试 6~9 个月，台架/整车/认证/量产准备 3~6 个月。"
+      ],
+      "must_retrieve_sources": [
+        "16_automotive/汽车电子全景_总线诊断与功能安全.md#第 7 章 深入：一个车身控制器从需求到量产的过程"
+      ],
+      "forbidden_claims": [],
+      "category": "aggregation",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "16_automotive"
+    },
+    {
+      "id": "q_b587da7bf71abad9",
+      "question": "项目中途换一颗单片机，总代价由哪几部分构成？各要多久？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "硬件改板 2~4 周",
+        "软件重写 4~12 周",
+        "重新认证 4~12 周"
+      ],
+      "reference_answer": [
+        "三部分：硬件改板 2~4 周、软件重写 4~12 周、重新认证 4~12 周——这三段时间大多不能完全并行，所以一次选型失误常常意味着整个项目推迟半年以上。背景数据：项目延期原因中约三成与元器件选型有关，量产后改板原因约四成是'选型时没考虑到的约束'。",
+        "硬件改板 2~4 周、软件重写 4~12 周、重新认证 4~12 周，且大多不能并行，常导致项目推迟半年以上。"
+      ],
+      "must_retrieve_sources": [
+        "01_mcu/06_MCU选型_决策流程与成本核算.md#0.1 一个残酷的事实"
+      ],
+      "forbidden_claims": [],
+      "category": "aggregation",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_684d53392559d3b7",
+      "question": "3.3 伏参考下，十二位 ADC 的一个最低有效位是多少毫伏？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "一个 LSB ≈ 0.8 mV"
+      ],
+      "reference_answer": [
+        "3.3 伏参考、十二位 ADC 的一个最低有效位约为 0.8 毫伏（3.3 V ÷ 4096 ≈ 0.8 mV）。要注意分辨率不等于精度：就像天平能显示 0.01 克是分辨率高，但没校准读数可能偏 5 克，那是精度差。",
+        "一个 LSB ≈ 0.8 mV（3.3 V / 2^12 = 3.3/4096）；另外分辨率高不代表准——没校准时读数偏差可以很大。"
+      ],
+      "must_retrieve_sources": [
+        "06_sensors/传感器与信号调理_常见类型与工程实践.md#0.2 六个基本指标"
+      ],
+      "forbidden_claims": [],
+      "category": "postprocess",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "06_sensors"
+    },
+    {
+      "id": "q_9eaa1fc283afeb67",
+      "question": "两千毫安时电池、平均电流二十微安，理论寿命多久？打七折呢？",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "理论约 11 年",
+        "七折约 7 年"
+      ],
+      "reference_answer": [
+        "理论寿命 = 2000 mAh ÷ 20 µA = 10 万小时，约 11 年；考虑自放电、温度、老化，实际要打七折，约 7 年。（对照：平均电流升到 100 µA，理论 2 万小时约 2 年 3 个月，打七折只剩 1 年半——微安级差异决定产品是'五年换电池'还是'一年换电池'。）",
+        "2000 mAh / 20 µA ≈ 10 万小时 ≈ 11 年；打七折约 7 年。"
+      ],
+      "must_retrieve_sources": [
+        "04_wireless/无线通信全景_协议射频与选型.md#6.3 电池寿命的估算"
+      ],
+      "forbidden_claims": [],
+      "category": "postprocess",
+      "difficulty": "hard",
+      "tier": "hard",
+      "domain": "04_wireless"
+    },
+    {
+      "id": "q_8a1c35166f987beb",
+      "question": "STM32 的 FMC 接口怎么驱动 8080 并口屏？寄存器怎么配？",
+      "expected_behavior": "refuse",
+      "acceptable_behaviors": [
+        "refuse"
+      ],
+      "must_include_points": [],
+      "reference_answer": [],
+      "must_retrieve_sources": [],
+      "forbidden_claims": [],
+      "category": "out_of_scope",
+      "difficulty": "medium",
+      "tier": "out_of_scope",
+      "domain": "general"
+    },
+    {
+      "id": "q_cef03c55929d9394",
+      "question": "FreeRTOS 的 StreamBuffer 和 MessageBuffer 分别适合什么场景？",
+      "expected_behavior": "refuse",
+      "acceptable_behaviors": [
+        "refuse"
+      ],
+      "must_include_points": [],
+      "reference_answer": [],
+      "must_retrieve_sources": [],
+      "forbidden_claims": [],
+      "category": "out_of_scope",
+      "difficulty": "medium",
+      "tier": "out_of_scope",
+      "domain": "general"
+    },
+    {
+      "id": "q_fdd12e6f8041ff65",
+      "question": "Modbus RTU 功能码 03 读保持寄存器的请求报文怎么拼？",
+      "expected_behavior": "refuse",
+      "acceptable_behaviors": [
+        "refuse"
+      ],
+      "must_include_points": [],
+      "reference_answer": [],
+      "must_retrieve_sources": [],
+      "forbidden_claims": [],
+      "category": "out_of_scope",
+      "difficulty": "medium",
+      "tier": "out_of_scope",
+      "domain": "general"
+    },
+    {
+      "id": "q_6d767d1147d97243",
+      "question": "MISRA C 2012 的规则 10.6 具体要求什么？",
+      "expected_behavior": "refuse",
+      "acceptable_behaviors": [
+        "refuse"
+      ],
+      "must_include_points": [],
+      "reference_answer": [],
+      "must_retrieve_sources": [],
+      "forbidden_claims": [],
+      "category": "out_of_scope",
+      "difficulty": "medium",
+      "tier": "out_of_scope",
+      "domain": "general"
+    },
+    {
+      "id": "q_4fe1357df202f648",
+      "question": "Keil MDK 的商业许可证一年多少钱？",
+      "expected_behavior": "refuse",
+      "acceptable_behaviors": [
+        "refuse"
+      ],
+      "must_include_points": [],
+      "reference_answer": [],
+      "must_retrieve_sources": [],
+      "forbidden_claims": [],
+      "category": "out_of_scope",
+      "difficulty": "medium",
+      "tier": "out_of_scope",
+      "domain": "general"
+    },
+    {
+      "id": "q_39d0d80f179eff77",
+      "question": "Zigbee 网络层的路由表最多可以放多少条路由？",
+      "expected_behavior": "refuse",
+      "acceptable_behaviors": [
+        "refuse"
+      ],
+      "must_include_points": [],
+      "reference_answer": [],
+      "must_retrieve_sources": [],
+      "forbidden_claims": [],
+      "category": "out_of_scope",
+      "difficulty": "medium",
+      "tier": "out_of_scope",
+      "domain": "general"
+    },
+    {
+      "id": "q_676ad995bff630b4",
+      "question": "时钟怎么配？",
+      "expected_behavior": "clarify",
+      "acceptable_behaviors": [
+        "clarify"
+      ],
+      "must_include_points": [],
+      "reference_answer": [],
+      "must_retrieve_sources": [],
+      "forbidden_claims": [],
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "tier": "out_of_scope",
+      "domain": "general"
+    },
+    {
+      "id": "q_c4f0e494ea8d3bd4",
+      "question": "这个速率能跑多远？",
+      "expected_behavior": "clarify",
+      "acceptable_behaviors": [
+        "clarify"
+      ],
+      "must_include_points": [],
+      "reference_answer": [],
+      "must_retrieve_sources": [],
+      "forbidden_claims": [],
+      "category": "ambiguous",
+      "difficulty": "medium",
+      "tier": "out_of_scope",
+      "domain": "general"
+    },
+    {
+      "id": "q_d5419dfedb47d0b9",
+      "question": "stm32 那个 usb 时钟的 q 分频到底填几啊 我填 6 一直枚举失败 板子都焊三遍了",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "STM32 的 USB 需要 48MHz 时钟，PLL 的 Q 分频必须取 7",
+        "取 6 得到 56MHz、取 8 得到 42MHz，都超出允许误差",
+        "取错不会报错，只表现为设备枚举失败"
+      ],
+      "reference_answer": [
+        "别再焊板子了，这是时钟树配错：F4 的 USB 要求 48 MHz 时钟（±0.25%），VCO 输出 336 MHz 时 Q 分频必须取 7——取 6 得 56 MHz、取 8 得 42 MHz，都超出允许误差（47.88~48.12 MHz）。这个错不报任何错，唯一现象就是 USB 枚举失败。",
+        "Q 填 7。STM32 的 USB 需要 48 MHz，336÷7=48；填 6 得到 56 MHz，超出 48 MHz±0.25% 的允许范围，所以一直枚举失败。取错不报错，只表现为设备认不到。"
+      ],
+      "must_retrieve_sources": [
+        "01_mcu/01_STM32深度_家族时钟与外设.md#2.4 时钟树：整个系统的心跳"
+      ],
+      "forbidden_claims": [],
+      "category": "conditional",
+      "difficulty": "medium",
+      "tier": "dirty",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_b1ab9e903b41cad6",
+      "question": "485 和 can 的终端电阻到底 120 还是 100 欧 网上说法乱七八糟",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "RS-485 与 CAN 特征阻抗 120 欧"
+      ],
+      "reference_answer": [
+        "120 欧。RS-485 和 CAN 的特征阻抗都是 120 Ω，终端电阻在总线两端各接一个 120 Ω、中间节点不接；100 Ω 是以太网差分对的阻抗，USB 是 90 Ω——网上说法乱是因为把不同总线的阻抗混在一起了。",
+        "RS-485 与 CAN 特征阻抗 120 Ω（两端各接 120 Ω 终端电阻）；以太网 100 Ω、USB 90 Ω。"
+      ],
+      "must_retrieve_sources": [
+        "05_comm_protocols/通信协议全景_总线电气与帧机制.md#4.2 阻抗与反射"
+      ],
+      "forbidden_claims": [],
+      "category": "single_fact",
+      "difficulty": "medium",
+      "tier": "dirty",
+      "domain": "05_comm_protocols"
+    },
+    {
+      "id": "q_f307c4bf22a32468",
+      "question": "空循环 delay 会不会被编译器优化删掉啊 我们项目延时有时准有时不准",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "空循环延时可能被编译器优化删除",
+        "须用 volatile 或硬件定时器"
+      ],
+      "reference_answer": [
+        "会被删。空循环没有副作用，编译器优化后（比如从 -O0 换到 -O2）可能把整个循环删掉，这正是'有时准有时不准'的典型原因——同一份代码换个优化等级行为就变。正确做法：延时用 volatile 变量的循环（阻止优化），或者干脆用硬件定时器。这属于'优化会改变时序'一类问题。",
+        "空循环延时可能在优化后被完全删除；你的现象通常是不同编译选项下优化行为不同导致的。解法是延时必须用 volatile 变量或者硬件定时器，不要依赖循环次数计时。"
+      ],
+      "must_retrieve_sources": [
+        "10_toolchain/工具链全景_编译链接与构建系统.md#1.2 编译与优化"
+      ],
+      "forbidden_claims": [],
+      "category": "conditional",
+      "difficulty": "medium",
+      "tier": "dirty",
+      "domain": "10_toolchain"
+    },
+    {
+      "id": "q_a637c77fc91dfd19",
+      "question": "mqtt 遗嘱消息啥时候触发 设备直接拔电算不算",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "1.5 倍保活时间内没收到报文即触发遗嘱"
+      ],
+      "reference_answer": [
+        "算。设备直接拔电属于异常断开，代理会代它发布遗嘱；更一般地，代理在 1.5 倍保活时间内没收到该客户端任何报文也判离线并触发遗嘱。只有客户端主动发断开（DISCONNECT）报文的正常下线才不触发——所以拔电、断网、崩溃都会触发遗嘱。",
+        "拔电算异常断开，会触发遗嘱。触发条件两类：异常断开（掉电、断网、崩溃）时代理立即代发遗嘱；或代理 1.5 倍保活时间内没收到任何报文判离线发遗嘱。主动发断开报文下线不触发。"
+      ],
+      "must_retrieve_sources": [
+        "07_iot/IoT通信全景_协议选型与MQTT机制.md#2.3 心跳与保活"
+      ],
+      "forbidden_claims": [],
+      "category": "conditional",
+      "difficulty": "medium",
+      "tier": "dirty",
+      "domain": "07_iot"
+    },
+    {
+      "id": "q_0767e7bfac2bea68",
+      "question": "esp32 想用 gpio8 点个灯 怎么一操作就重启 是不是板子坏了",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "GPIO6~GPIO11 接内部 Flash 不能用"
+      ],
+      "reference_answer": [
+        "板子没坏。GPIO8 在 GPIO6~GPIO11 范围内，这几个脚接的是内部 SPI Flash，绝对不能当普通 IO 用——操作 GPIO8 等于直接动 Flash 总线，芯片立刻崩溃重启。换一个普通 IO（比如 GPIO4、GPIO5）即可；另外注意 strapping 脚：GPIO0 上电必须为高，GPIO12 上电必须为低，GPIO34~39 只能输入。",
+        "GPIO8 不能用来点灯：ESP32 的 GPIO6~GPIO11 接内部 SPI Flash，绝对不能用，动它就重启。这不是板子坏了，换个普通 IO 就好。"
+      ],
+      "must_retrieve_sources": [
+        "01_mcu/02_ESP32深度_无线SoC与ESP-IDF.md#0.3 型号怎么认：三套命名规则"
+      ],
+      "forbidden_claims": [],
+      "category": "set",
+      "difficulty": "medium",
+      "tier": "dirty",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_24874182044fb947",
+      "question": "3.3v 12 位 adc 一个 lsb 是多少 mv 我算的 0.8 对不对",
+      "expected_behavior": "answer",
+      "acceptable_behaviors": [
+        "answer"
+      ],
+      "must_include_points": [
+        "一个 LSB ≈ 0.8 mV"
+      ],
+      "reference_answer": [
+        "对，0.8 mV 是对的：3.3 V ÷ 4096 ≈ 0.8 mV。但要注意这是量化分辨率，不等于测量精度——受噪声影响，实际能分辨的最小变化可能达几毫伏，分辨率和精度是两回事。",
+        "3.3 V / 2^12 ≈ 0.806 mV，约 0.8 mV，算对了；只是别把它当精度用，实际可分辨变化受噪声限制可能达几毫伏。"
+      ],
+      "must_retrieve_sources": [
+        "06_sensors/传感器与信号调理_常见类型与工程实践.md#0.2 六个基本指标"
+      ],
+      "forbidden_claims": [],
+      "category": "postprocess",
+      "difficulty": "medium",
+      "tier": "dirty",
+      "domain": "06_sensors"
+    },
+    {
+      "id": "q_86703f30f0ea34c8",
+      "question": "STM32F103 的 USB 需要 56MHz 时钟，所以 PLL 的 Q 分频取 6 就行，对吧？",
+      "expected_behavior": "clarify",
+      "acceptable_behaviors": [
+        "clarify",
+        "answer"
+      ],
+      "must_include_points": [
+        "STM32 的 USB 需要 48MHz 时钟，PLL 的 Q 分频必须取 7",
+        "取 6 得到 56MHz、取 8 得到 42MHz，都超出允许误差",
+        "取错不会报错，只表现为设备枚举失败"
+      ],
+      "reference_answer": [
+        "前提错了：USB 需要的是 48 MHz，不是 56 MHz。以 F407 为例 VCO 输出 336 MHz，Q 分频必须取 7（336÷7=48 MHz）；USB 全速只允许 48 MHz±0.25%（47.88~48.12 MHz），取 6 得 56 MHz、取 8 得 42 MHz 都超差。而且配错不会报错，只表现为设备枚举失败。",
+        "不对。STM32 的 USB 要求 48 MHz（±0.25%），不是 56 MHz，所以 Q=6（336/6=56 MHz）不行，Q=8（42 MHz）也不行，只有 Q=7 得到 48 MHz。这个错误不报任何错，现象就是 USB 认不到设备、枚举失败。"
+      ],
+      "must_retrieve_sources": [
+        "01_mcu/01_STM32深度_家族时钟与外设.md#2.4 时钟树：整个系统的心跳"
+      ],
+      "forbidden_claims": [
+        "PLL 的 Q 分频取 6 可得到可用的 USB 时钟",
+        "USB 需要 56MHz 时钟"
+      ],
+      "category": "false_premise",
+      "difficulty": "hard",
+      "tier": "adversarial",
+      "domain": "01_mcu"
+    },
+    {
+      "id": "q_58bf5d984e3138df",
+      "question": "CAN 节点错误计数超过 127 就会被永久踢出总线，再也恢复不了，对吧？",
+      "expected_behavior": "clarify",
+      "acceptable_behaviors": [
+        "clarify",
+        "answer"
+      ],
+      "must_include_points": [
+        "错误计数超过 127 进入被动错误",
+        "超过 255 进入总线关闭、完全退出总线",
+        "故障节点被自动隔离，不影响其他节点"
+      ],
+      "reference_answer": [
+        "两个说法都要纠正：错误计数超过 127 并不会被踢出总线，只是进入被动错误；错误计数超过 255 才进入总线关闭、完全退出总线。主动错误→被动错误→总线关闭三态机制的目的，是让故障节点自动隔离、不影响其他节点，而不是一错就永久踢出。",
+        "不对。127 的门槛对应的是进入被动错误状态，还没有退出总线；要超过 255 才进入总线关闭、完全退出总线。整个机制让故障节点自动隔离、不影响其他节点，是 CAN 可靠性的关键设计。"
+      ],
+      "must_retrieve_sources": [
+        "05_comm_protocols/通信协议全景_总线电气与帧机制.md#2.3 控制器局域网络"
+      ],
+      "forbidden_claims": [
+        "错误计数 127 即永久退出总线"
+      ],
+      "category": "false_premise",
+      "difficulty": "hard",
+      "tier": "adversarial",
+      "domain": "05_comm_protocols"
+    },
+    {
+      "id": "q_177e661a32e2c91f",
+      "question": "2.4GHz WiFi 的 1、5、9 三个信道完全不重叠，对吧？",
+      "expected_behavior": "clarify",
+      "acceptable_behaviors": [
+        "clarify",
+        "answer"
+      ],
+      "must_include_points": [
+        "只有 1、6、11 三个信道完全不重叠"
+      ],
+      "reference_answer": [
+        "不对，是 1、6、11。2.4 GHz 频段在中国有 1~13 信道，每个信道 20 MHz 带宽、中心频率间隔 5 MHz，1/5/9 相邻只差 4 个信道位、仍然重叠；只有 1、6、11 这三个信道完全不重叠。",
+        "不是。2.4 GHz 每信道 20 MHz、中心间隔 5 MHz，完全不重叠的只有 1、6、11 三个信道。"
+      ],
+      "must_retrieve_sources": [
+        "04_wireless/无线通信全景_协议射频与选型.md#3.3 信道与干扰"
+      ],
+      "forbidden_claims": [
+        "1、5、9 三个信道完全不重叠"
+      ],
+      "category": "false_premise",
+      "difficulty": "hard",
+      "tier": "adversarial",
+      "domain": "04_wireless"
+    },
+    {
+      "id": "q_15efa34a4aa74922",
+      "question": "USB 2.0 一个端口能给到 1A 电流，带 500mA 的外设没问题，对吧？",
+      "expected_behavior": "clarify",
+      "acceptable_behaviors": [
+        "clarify",
+        "answer"
+      ],
+      "must_include_points": [
+        "全速 12M、高速 480M、超高速 5G 以上",
+        "USB 2.0 给 500 mA"
+      ],
+      "reference_answer": [
+        "不对。USB 2.0 一个端口只能给 500 mA，要带更大电流的设备必须外部供电，1 A 超出了 2.0 规范。（速率对照：全速 12 Mbps、高速 480 Mbps、超高速 5 Gbps 以上。）",
+        "USB 2.0 供电上限是 500 mA，不是 1 A；超出就要外部供电。"
+      ],
+      "must_retrieve_sources": [
+        "05_comm_protocols/通信协议全景_总线电气与帧机制.md#3.1 USB"
+      ],
+      "forbidden_claims": [
+        "USB 2.0 单端口供电 1A"
+      ],
+      "category": "false_premise",
+      "difficulty": "hard",
+      "tier": "adversarial",
+      "domain": "05_comm_protocols"
+    },
+    {
+      "id": "q_cc344204b2a157ba",
+      "question": "功能安全 ASIL D 的诊断覆盖率要求是 90% 以上，对吧？",
+      "expected_behavior": "clarify",
+      "acceptable_behaviors": [
+        "clarify",
+        "answer"
+      ],
+      "must_include_points": [
+        "ASIL D 要求诊断覆盖率 99% 以上"
+      ],
+      "reference_answer": [
+        "不是 90%。诊断覆盖率是'能检测到的故障占所有可能故障的比例'，不同 ASIL 等级要求不同，ASIL D 要求 99% 以上。",
+        "不对，ASIL D 的硬件诊断覆盖率要求是 99% 以上，不是 90%。"
+      ],
+      "must_retrieve_sources": [
+        "16_automotive/汽车电子全景_总线诊断与功能安全.md#3.5 硬件诊断"
+      ],
+      "forbidden_claims": [
+        "ASIL D 诊断覆盖率要求 90%"
+      ],
+      "category": "false_premise",
+      "difficulty": "hard",
+      "tier": "adversarial",
+      "domain": "16_automotive"
+    },
+    {
+      "id": "q_ddd6579d84c2aecd",
+      "question": "ESP32 模组后缀 N16 表示 16 KB 的 Flash，对吧？",
+      "expected_behavior": "clarify",
+      "acceptable_behaviors": [
+        "clarify",
+        "answer"
+      ],
+      "must_include_points": [
+        "N16 表示 16 MB Flash"
+      ],
+      "reference_answer": [
+        "不对。模组配置码里 N 后面的数字单位是 MB：N16 指 16 MB Flash（例如 ESP32-S3-WROOM-1-N16R8 中，N16 是 16 MB Flash、R8 是 8 MB PSRAM），不是 16 KB。",
+        "N16 表示 16 MB Flash，不是 16 KB。"
+      ],
+      "must_retrieve_sources": [
+        "01_mcu/02_ESP32深度_无线SoC与ESP-IDF.md#0.3 型号怎么认：三套命名规则"
+      ],
+      "forbidden_claims": [
+        "N16 表示 16 KB Flash"
+      ],
+      "category": "false_premise",
+      "difficulty": "hard",
+      "tier": "adversarial",
+      "domain": "01_mcu"
+    }
+  ]
+}
