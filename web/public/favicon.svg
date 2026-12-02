@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 标签页图标：一截折线线路 + 两个站点，和站内的线路图同一套语法 -->
+  <rect width="32" height="32" rx="4" fill="#0d1730"/>
+  <path d="M6 20h7l4-8h8" fill="none" stroke="#3d7ee8" stroke-width="3.4"
+        stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="6" cy="20" r="3.2" fill="#0d1730" stroke="#eef1f6" stroke-width="2.4"/>
+  <circle cx="25" cy="12" r="3.2" fill="#0d1730" stroke="#eef1f6" stroke-width="2.4"/>
+</svg>
