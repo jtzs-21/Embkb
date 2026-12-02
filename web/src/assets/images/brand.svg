@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="知识库助手">
+  <!--
+    我们自己的品牌标记。
+    为什么不沿用 SuperMew 的图：MIT 许可证覆盖的是**代码**，
+    品牌标识不在其中。而且一个知识库作品集用别人的 logo 也说不过去。
+
+    图形：圆角方块里一颗芯片——外框是引脚，里面一个方腔。
+    和线路、站点、管线这些本项目一直在用的几何语言是一套。
+
+    配色：底色写死珊瑚、图形写死白。这是**自带底**的画法——
+    它是个独立文件，看不到 CSS 变量，而这支标又同时出现在侧栏、
+    欢迎页、助手头像、空状态插图上，底色各不相同。
+    把方块的底画进图里，四处都是同一块珊瑚，不用每处再对一次背景色。
+  -->
+  <rect width="64" height="64" rx="20" fill="#fe5e5e"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 芯片四边的引脚 -->
+    <path d="M22 14v6M32 14v6M42 14v6M22 44v6M32 44v6M42 44v6"/>
+    <path d="M14 22h6M14 32h6M14 42h6M44 22h6M44 32h6M44 42h6"/>
+    <!-- 芯片本体 -->
+    <rect x="20" y="20" width="24" height="24" rx="6"/>
+    <!-- 内部一个方腔 -->
+    <rect x="28" y="28" width="8" height="8" rx="2"/>
+  </g>
+</svg>

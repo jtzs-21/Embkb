@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["vite/client"],
+    // SuperMew 的代码全用 `@/...` 这种绝对导入，所以要配别名。
+    // 我们原来那版没配（不需要），搬过来时必须补上——
+    // 不补的话两百多处 import 全部报「Cannot find module」。
+    //
+    // **不写 `baseUrl`**：它已被标记弃用（TS 7.0 会移除），而且从 TS 4.1 起
+    // `paths` 就不再需要它——没有 baseUrl 时，`paths` 按 tsconfig 所在目录解析，
+    // 和原来 `baseUrl: "."` 的结果一致。留着只会让编辑器一路标黄。
+    // 替换值也要写 `./src/*`：没有 baseUrl 时，paths 里的**取值**同样
+    // 必须是显式相对路径，不补前导 `./` 会直接报 TS5090。
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  // `./` 不能省：没有 baseUrl 时，include 里的路径必须是显式相对路径
+  "include": ["./src/**/*.ts", "./src/**/*.vue", "./vite.config.ts"]
+}

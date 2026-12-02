@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "documents": [
+    {
+      "doc_id": "01_mcu/00_MCU全景_概念架构与家族.md",
+      "bytes": 65097,
+      "sha256": "38c1ab10d9f2a87e1416b2dbe09430d686f6942118c573921681f09b2708555e"
+    },
+    {
+      "doc_id": "01_mcu/01_STM32深度_家族时钟与外设.md",
+      "bytes": 90357,
+      "sha256": "e8167461302004f2436538cecc49d736cf0b1cabd76253d4d2e39093b040784c"
+    },
+    {
+      "doc_id": "01_mcu/02_ESP32深度_无线SoC与ESP-IDF.md",
+      "bytes": 45029,
+      "sha256": "6dc441125ce888813541fc1a40aac0e57a51de8dfcad4fd9c7db06a6038c0944"
+    },
+    {
+      "doc_id": "01_mcu/03_入门级MCU_8051AVR与PIC.md",
+      "bytes": 28094,
+      "sha256": "710019420ad3d40cdc4babd4d9d34fa1ac78e98bff06680da91082465a33c37b"
+    },
+    {
+      "doc_id": "01_mcu/04_国际大厂与国产替代_全球MCU版图.md",
+      "bytes": 43582,
+      "sha256": "21ad828649f44b859267bd4b4833c640e220be5f7477da4d6af653349ffd6450"
+    },
+    {
+      "doc_id": "01_mcu/05_RISC-V_MCU新架构落地.md",
+      "bytes": 39876,
+      "sha256": "fadd50f44eda736d57cd437e080b178fd06b6ae2e2cc55f729e7b5b6ef44b4c8"
+    },
+    {
+      "doc_id": "01_mcu/06_MCU选型_决策流程与成本核算.md",
+      "bytes": 26757,
+      "sha256": "9d347a58e01ca4b5d0c7c6d05150050ac5ada0717ef7ebcca2295ff3c173b295"
+    },
+    {
+      "doc_id": "02_rtos/RTOS全景_概念家族与内核机制.md",
+      "bytes": 48366,
+      "sha256": "e019f71ae578ba60e74d4dc0614f6f86508d3c01f74eccd53729d17c5d9f6d10"
+    },
+    {
+      "doc_id": "03_motor_control/电机控制全景_类型驱动与算法.md",
+      "bytes": 54976,
+      "sha256": "224a7b77b9151257984d4bd7dc3ae3da8f2019a16ac171de4d378f84942ad072"
+    },
+    {
+      "doc_id": "04_wireless/无线通信全景_协议射频与选型.md",
+      "bytes": 30643,
+      "sha256": "998d533c743124ad5f38879e684b25a77543a8fcd11d63a34ab2c54016fd1b86"
+    },
+    {
+      "doc_id": "05_comm_protocols/通信协议全景_总线电气与帧机制.md",
+      "bytes": 24340,
+      "sha256": "005d45cd0c9523bc174084e4465da676267e2d6203d65e790ccdf75eae1f3d1c"
+    },
+    {
+      "doc_id": "06_sensors/传感器与信号调理_常见类型与工程实践.md",
+      "bytes": 28524,
+      "sha256": "b9d3efb09484b0451a6db52af974211b66e89e946e6f225d96e92e5359f34848"
+    },
+    {
+      "doc_id": "07_iot/IoT通信全景_协议选型与MQTT机制.md",
+      "bytes": 27207,
+      "sha256": "8315dedbab8238ba7a4a2254fe933a9c608207d48cc27ba454f8c35e69ff5683"
+    },
+    {
+      "doc_id": "08_embedded_linux/Linux系统全景_内核驱动与构建.md",
+      "bytes": 33447,
+      "sha256": "d4eced5daeffc5e71fecbda70198f6f6c59ce937ad30a2f698e62bde9991c5ec"
+    },
+    {
+      "doc_id": "09_hardware/硬件设计全景_模拟电源与完整性.md",
+      "bytes": 24502,
+      "sha256": "bf3ab086bf39d8b36066f0752afc64aee1d5cbba1c64559ac932d27be21ccdf1"
+    },
+    {
+      "doc_id": "10_toolchain/工具链全景_编译链接与构建系统.md",
+      "bytes": 26149,
+      "sha256": "ca36df30fcc563e07171a5696571100281ead2b763e3810a03d58aeb5857ecf0"
+    },
+    {
+      "doc_id": "11_qt_hmi/GUI与Qt全景_框架事件与渲染.md",
+      "bytes": 26989,
+      "sha256": "1f4cb27d9ee82b6894614d38d23b9f34df447d1f4a3a4b4273accca813c251e2"
+    },
+    {
+      "doc_id": "12_embedded_cpp/嵌入式C++全景_语言特性与工程实践.md",
+      "bytes": 26686,
+      "sha256": "c84ef8352e4eb75c5621910be8f2f20e9c6a8baa538538a8ac8879c97bac7158"
+    },
+    {
+      "doc_id": "13_debug_testing/调试与测试全景_观测定位与验证.md",
+      "bytes": 25012,
+      "sha256": "7ea37641a83738f047d2955113f94c3e6d83474906f0ead10a4e58b7d5fe801b"
+    },
+    {
+      "doc_id": "14_embedded_security/嵌入式安全全景_威胁模型与防护体系.md",
+      "bytes": 26429,
+      "sha256": "e2d78524c5a31ab82ddab569c35618eda703b9c17a69b304117112617b79298b"
+    },
+    {
+      "doc_id": "15_edge_ai/边缘AI全景_模型部署与推理优化.md",
+      "bytes": 25188,
+      "sha256": "aa01f958528fdbc042e497baf5ac68704385f4f5832e3488f1ee2263521301fd"
+    },
+    {
+      "doc_id": "16_automotive/汽车电子全景_总线诊断与功能安全.md",
+      "bytes": 26375,
+      "sha256": "fbd3c199f3467287b9e0cd0183daeb7ab2c3007d975e381de4c1b6db7f6b1b41"
+    },
+    {
+      "doc_id": "17_low_power/低功耗全景_功耗构成与电源管理.md",
+      "bytes": 24931,
+      "sha256": "76a99ad8cd6eda05ee80c36a99b9566e77256bdc8a2129d31b1204e1965caf40"
+    },
+    {
+      "doc_id": "18_bootloader_ota/Bootloader与OTA全景_启动分区与可靠升级.md",
+      "bytes": 23666,
+      "sha256": "d00e6feac3fc94f98cf6b8ab2bcf90b0a13f2e4aa47bde1d51f4663187da8d3a"
+    }
+  ],
+  "fingerprint": "845aad7887de25b9dbf75cd873dfe93394e7c9d92dbafc38a7db5957201d5ea9"
+}
