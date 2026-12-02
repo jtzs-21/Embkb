@@ -1,0 +1,64 @@
+# 知识库检索工具 OpenAPI 描述（供 Dify「自定义工具」导入）
+# 用法：Dify → 工具 → 自定义 → 创建自定义工具 → 从 OpenAPI schema 导入，粘贴本文件内容
+openapi: 3.0.0
+info:
+  title: FastAPI 知识库检索
+  version: 1.0.0
+  description: 调用 FastAPI 项目的混合检索（BM25 + 向量 + 重排），返回知识库命中的片段。
+servers:
+  - url: http://host.docker.internal:8000
+    description: 宿主机上的 FastAPI 服务（Dify 容器通过 host.docker.internal 访问）
+paths:
+  /api/tools/kb_search:
+    post:
+      summary: 检索知识库
+      description: 根据用户问题检索知识库，返回最相关的片段及其来源。
+      operationId: kbSearch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - query
+              properties:
+                query:
+                  type: string
+                  description: 用户问题
+                top_k:
+                  type: integer
+                  default: 5
+                  description: 返回的片段数（1-20）
+      responses:
+        "200":
+          description: 检索成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  hits:
+                    type: array
+                    description: 命中的片段列表
+                    items:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                          description: 片段内容
+                        source:
+                          type: string
+                          description: 来源文档
+                        score:
+                          type:
+                            - number
+                            - "null"
+                          description: 向量相似度（COSINE，越大越相似）；仅被关键词命中的片段为 null
+                        rerank_score:
+                          type: number
+                          description: 重排后相关性分数（越高越相关）
+        "401":
+          description: 无效的 API Key
+        "503":
+          description: 未配置 TOOL_API_KEY
